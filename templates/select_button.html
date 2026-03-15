@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Выбор рабочего места{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <h1 class="mb-3" style="font-size: 24px; font-weight: 600;">ВЫБОР РАБОЧЕГО МЕСТА</h1>
+    <p class="mb-4" style="color: #666; font-size: 14px;">Выберите номер рабочего места для начала сессии</p>
+</div>
+
+<div class="grid grid-5">
+    {% for i in range(1, 11) %}
+        <a href="{{ url_for('start_session', button_number='A' + i|string) }}"
+           class="btn btn-primary"
+           style="padding: 30px 15px; font-size: 18px; font-weight: 700;">
+            A{{ i }}
+        </a>
+    {% endfor %}
+</div>
+
+<div class="text-center mt-4">
+    <a href="{{ url_for('history') }}" class="btn" style="margin-right: 10px;">Просмотреть историю</a>
+    <a href="{{ url_for('logout') }}" class="btn btn-danger">Выйти из системы</a>
+</div>
+{% endblock %}

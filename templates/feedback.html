@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}Отзыв - Учет сессий{% endblock %}
+
+{% block content %}
+<div class="feedback-container">
+    <div class="feedback-card">
+        <h1>ОСТАВЬТЕ ОТЗЫВ</h1>
+        <p class="feedback-subtitle">ОЦЕНИТЕ ВАШ СЕАНС</p>
+
+        <form method="POST" class="feedback-form">
+            <div class="rating-section">
+                <div class="rating-label">ОЦЕНКА</div>
+                <div class="stars">
+                    <input type="radio" name="rating" value="5" id="star5" required>
+                    <label for="star5">★</label>
+                    <input type="radio" name="rating" value="4" id="star4">
+                    <label for="star4">★</label>
+                    <input type="radio" name="rating" value="3" id="star3">
+                    <label for="star3">★</label>
+                    <input type="radio" name="rating" value="2" id="star2">
+                    <label for="star2">★</label>
+                    <input type="radio" name="rating" value="1" id="star1">
+                    <label for="star1">★</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="feedback">ВАШ ОТЗЫВ (НЕОБЯЗАТЕЛЬНО)</label>
+                <textarea name="feedback" id="feedback" rows="4" placeholder="НАПИШИТЕ ВАШЕ МНЕНИЕ..."></textarea>
+            </div>
+
+            <div class="action-buttons">
+                <button type="submit" class="btn btn-primary">ОТПРАВИТЬ</button>
+                <a href="{{ url_for('history') }}" class="btn btn-secondary">ПРОПУСТИТЬ</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .feedback-container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .feedback-card {
+        background: #111;
+        border: 1px solid #333;
+        padding: 40px;
+        border-radius: 8px;
+    }
+
+    .feedback-card h1 {
+        color: #fff;
+        font-size: 24px;
+        letter-spacing: 4px;
+        margin-bottom: 10px;
+        text-align: center;
+        font-weight: normal;
+    }
+
+    .feedback-subtitle {
+        color: #666;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-align: center;
+        margin-bottom: 40px;
+        text-transform: uppercase;
+    }
+
+    .rating-section {
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .rating-label {
+        color: #999;
+        font-size: 12px;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+    }
+
+    .stars {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .stars input {
+        display: none;
+    }
+
+    .stars label {
+        font-size: 40px;
+        color: #444;
+        cursor: pointer;
+        transition: all 0.3s;
+        padding: 0 5px;
+    }
+
+    /* ИСПРАВЛЕНО: Желтые звезды */
+    .stars label:hover,
+    .stars label:hover ~ label,
+    .stars input:checked ~ label {
+        color: #ffd700 !important; /* Желтый цвет */
+        text-shadow: 0 0 5px #ffd700;
+    }
+
+    .stars input:checked + label {
+        color: #ffd700 !important;
+        text-shadow: 0 0 5px #ffd700;
+    }
+
+    .form-group {
+        margin-bottom: 30px;
+    }
+
+    .form-group label {
+        display: block;
+        color: #999;
+        font-size: 12px;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+
+    .form-group textarea {
+        width: 100%;
+        padding: 15px;
+        background: #000;
+        border: 1px solid #333;
+        color: #fff;
+        font-size: 14px;
+        font-family: inherit;
+        resize: vertical;
+        border-radius: 4px;
+    }
+
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #666;
+        background: #0a0a0a;
+        box-shadow: 0 0 0 2px rgba(102, 102, 102, 0.3);
+    }
+
+    .form-group textarea::placeholder {
+        color: #444;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn {
+        padding: 15px 25px;
+        border: 1px solid;
+        font-size: 14px;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        text-align: center;
+        text-transform: uppercase;
+        flex: 1;
+        border-radius: 4px;
+        font-weight: 500;
+    }
+
+    .btn-primary {
+        background: #333;
+        border-color: #666;
+        color: #fff;
+    }
+
+    .btn-primary:hover {
+        background: #444;
+        border-color: #888;
+        transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+        background: #1a1a1a;
+        border-color: #333;
+        color: #999;
+    }
+
+    .btn-secondary:hover {
+        background: #222;
+        border-color: #555;
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+        .feedback-card {
+            padding: 25px;
+            margin: 10px;
+        }
+
+        .stars label {
+            font-size: 35px;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
